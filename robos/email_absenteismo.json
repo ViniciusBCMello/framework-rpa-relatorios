@@ -1,0 +1,24 @@
+{
+  "nome": "email_absenteismo",
+  "descricao": "Baixa o PDF do relatório de absenteísmo e envia por e-mail para a lista definida no ambiente.",
+  "url": "${PORTAL_URL}/painel",
+  "login": {
+    "usuario": "${PORTAL_USUARIO}", "senha": "${PORTAL_SENHA}",
+    "campo_usuario": "#usuario", "campo_senha": "#senha", "botao": "#entrar",
+    "sinal_logado": "#painel-carregado"
+  },
+  "timeout_s": 20,
+  "tentativas": 2,
+  "passos": [
+    {"acao": "clicar", "seletor": "#aba-relatorios"},
+    {"acao": "baixar", "seletor": "#rl-absenteismo"}
+  ],
+  "download": {"padrao": "relatorio_absenteismo_*.pdf", "timeout_s": 30},
+  "entrega": {
+    "tipo": "email",
+    "remetente": "${EMAIL_REMETENTE}",
+    "destinatarios": "${EMAIL_DESTINATARIOS_ABSENTEISMO}",
+    "assunto": "Relatório de absenteísmo D0 - {data} - {hora}h",
+    "corpo": "Prezados,\n\nSegue em anexo a parcial de absenteísmo do dia até {hora_anterior}h.\n\nMensagem automática."
+  }
+}

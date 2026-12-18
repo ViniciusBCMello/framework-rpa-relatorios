@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Portal de Relatórios (fictício) - Painéis</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f3f4f6;color:#111}
+ header{background:#1f2937;color:#fff;padding:12px 20px}
+ nav{display:flex;gap:6px;padding:10px 20px;background:#e5e7eb}
+ nav button{padding:6px 12px}
+ nav button.ativa{background:#1f2937;color:#fff}
+ section{display:none;padding:20px;background:#fff;margin:16px 20px;border-radius:8px;box-shadow:0 1px 3px #0002}
+ section.ativa{display:block}
+ .linha{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+ .campo-data{position:relative}
+ .campo-data input{width:110px;cursor:pointer}
+ .calendario{position:absolute;top:28px;left:0;background:#fff;border:1px solid #9ca3af;z-index:10;padding:6px}
+ .calendario td{padding:3px 6px;cursor:pointer;text-align:center}
+ .calendario td.old,.calendario td.new{color:#9ca3af}
+ .calendario td:hover{background:#dbeafe}
+ .ms{border:1px solid #9ca3af;padding:4px;min-width:320px;max-width:520px;background:#fff}
+ .ms-chip{display:inline-block;background:#e0e7ff;margin:2px;padding:1px 6px;border-radius:10px;font-size:13px}
+ .ms-remover{cursor:pointer;margin-left:4px;color:#b91c1c}
+ .ms-busca{border:none;outline:none;min-width:160px}
+ .ms-todos{font-size:12px}
+</style></head>
+<body>
+<header id="painel-carregado">Portal de Relatórios <small>(fictício)</small></header>
+<nav>
+  <button id="aba-atendimento" data-alvo="sec-atendimento">Atendimento</button>
+  <button id="aba-reversao" data-alvo="sec-reversao">Reversão</button>
+  <button id="aba-nivel1" data-alvo="sec-nivel1">Nível 1</button>
+  <button id="aba-semanal" data-alvo="sec-semanal">Painel semanal</button>
+  <button id="aba-relatorios" data-alvo="sec-relatorios">Relatórios PDF</button>
+</nav>
+
+<section id="sec-atendimento">
+  <h3>Exportação analítica de atendimento</h3>
+  <div class="linha">
+    <span>Início <span class="campo-data"><input id="at-inicio" readonly></span></span>
+    <span>Fim <span class="campo-data"><input id="at-fim" readonly></span></span>
+  </div>
+  <button id="at-baixar" data-relatorio="atendimento" data-inicio="#at-inicio" data-fim="#at-fim">Baixar CSV</button>
+</section>
+
+<section id="sec-reversao">
+  <h3>Base analítica de reversão</h3>
+  <div class="linha">
+    <span>Início <span class="campo-data"><input id="rv-inicio" readonly></span></span>
+    <span>Fim <span class="campo-data"><input id="rv-fim" readonly></span></span>
+  </div>
+  <div class="linha"><span>Sites</span><div class="ms" id="rv-sites" data-opcoes="sites"></div></div>
+  <div class="linha"><span>Grupos</span><div class="ms" id="rv-grupos" data-opcoes="gruposReversao"></div></div>
+  <button id="rv-baixar" data-relatorio="reversao" data-inicio="#rv-inicio" data-fim="#rv-fim"
+          data-sites="#rv-sites" data-grupos="#rv-grupos">Baixar CSV</button>
+</section>
+
+<section id="sec-nivel1">
+  <h3>Base de nível 1</h3>
+  <div class="linha">
+    <span>Início <span class="campo-data"><input id="n1-inicio" readonly></span></span>
+    <span>Fim <span class="campo-data"><input id="n1-fim" readonly></span></span>
+  </div>
+  <div class="linha"><span>Grupos de tratativa</span>
+    <div class="ms" id="n1-grupos" data-opcoes="gruposNivel1" data-todos="1"></div></div>
+  <button id="n1-baixar" data-relatorio="nivel1" data-inicio="#n1-inicio" data-fim="#n1-fim"
+          data-grupos="#n1-grupos">Baixar CSV</button>
+</section>
+
+<section id="sec-semanal">
+  <h3>Painel semanal de headcount</h3>
+  <div class="linha">
+    <label>Data (aaaa-mm-dd) <input id="sm-data"></label>
+    <button id="sm-aplicar">Aplicar</button>
+    <span id="sm-aplicada"></span>
+  </div>
+  <button id="sm-exportar">Exportar dados do gráfico (CSV)</button>
+</section>
+
+<section id="sec-relatorios">
+  <h3>Relatórios em PDF</h3>
+  <button id="rl-absenteismo" data-relatorio="absenteismo">Baixar relatório de absenteísmo (PDF)</button>
+</section>
+
+<script>
+const DADOS = /*DADOS*/null;
+const iso = d => d.toISOString().slice(0, 10);
+
+// abas
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button, section').forEach(e => e.classList.remove('ativa'));
+  b.classList.add('ativa');
+  document.getElementById(b.dataset.alvo).classList.add('ativa');
+});
+
+// calendário: grade com dias do mês anterior/seguinte, cada td com data-date completo
+function abrirCalendario(input) {
+  document.querySelectorAll('.calendario').forEach(c => c.remove());
+  const base = new Date((input.value || DADOS.hoje) + 'T00:00:00Z');
+  const primeiro = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 1));
+  const inicio = new Date(primeiro);
+  inicio.setUTCDate(1 - (primeiro.getUTCDay() || 7));   // sempre mostra dias do mês anterior
+  const tabela = document.createElement('table');
+  tabela.className = 'calendario';
+  for (let s = 0; s < 6; s++) {
+    const tr = tabela.insertRow();
+    for (let d = 0; d < 7; d++) {
+      const dia = new Date(inicio); dia.setUTCDate(inicio.getUTCDate() + s * 7 + d);
+      const td = tr.insertCell();
+      td.textContent = dia.getUTCDate();
+      td.dataset.date = iso(dia);
+      if (dia.getUTCMonth() !== primeiro.getUTCMonth()) td.className = dia < primeiro ? 'old day' : 'new day';
+      else td.className = 'day';
+      td.onclick = ev => { ev.stopPropagation(); input.value = td.dataset.date; tabela.remove(); };
+    }
+  }
+  input.parentElement.appendChild(tabela);
+}
+document.querySelectorAll('.campo-data input').forEach(i => i.onclick = () => abrirCalendario(i));
+
+// seleção múltipla: digitar + Enter adiciona; "x" remove; opcional "selecionar todos"
+function adicionarChip(ms, valor) {
+  if ([...ms.querySelectorAll('.ms-chip')].some(c => c.dataset.valor === valor)) return;
+  const chip = document.createElement('span');
+  chip.className = 'ms-chip'; chip.dataset.valor = valor; chip.textContent = valor;
+  const x = document.createElement('a'); x.className = 'ms-remover'; x.textContent = '×';
+  x.onclick = () => chip.remove();
+  chip.appendChild(x);
+  ms.insertBefore(chip, ms.querySelector('.ms-busca'));
+}
+document.querySelectorAll('.ms').forEach(ms => {
+  const opcoes = DADOS[ms.dataset.opcoes];
+  if (ms.dataset.todos) {
+    const t = document.createElement('button'); t.className = 'ms-todos'; t.textContent = 'Selecionar todos';
+    t.onclick = () => opcoes.forEach(o => adicionarChip(ms, o));
+    ms.appendChild(t);
+  }
+  const busca = document.createElement('input'); busca.className = 'ms-busca'; busca.placeholder = 'digite e Enter';
+  busca.onkeydown = ev => {
+    if (ev.key !== 'Enter') return;
+    const achado = opcoes.find(o => o.toUpperCase() === busca.value.trim().toUpperCase());
+    if (achado) adicionarChip(ms, achado);
+    busca.value = '';
+  };
+  ms.appendChild(busca);
+});
+const chips = sel => [...document.querySelectorAll(sel + ' .ms-chip')].map(c => c.dataset.valor).join('|');
+
+// downloads
+document.querySelectorAll('button[data-relatorio]').forEach(b => b.onclick = () => {
+  const p = new URLSearchParams();
+  if (b.dataset.inicio) { p.set('inicio', document.querySelector(b.dataset.inicio).value);
+                          p.set('fim', document.querySelector(b.dataset.fim).value); }
+  if (b.dataset.sites) p.set('sites', chips(b.dataset.sites));
+  if (b.dataset.grupos) p.set('grupos', chips(b.dataset.grupos));
+  location.href = '/exportar/' + b.dataset.relatorio + '?' + p;
+});
+
+// painel semanal: a data só vale depois de "Aplicar"
+let dataAplicada = '';
+document.getElementById('sm-aplicar').onclick = () => {
+  dataAplicada = document.getElementById('sm-data').value.trim();
+  document.getElementById('sm-aplicada').textContent = 'Filtro: ' + dataAplicada;
+};
+document.getElementById('sm-exportar').onclick = () => {
+  location.href = '/exportar/semanal?data=' + encodeURIComponent(dataAplicada);
+};
+</script>
+</body></html>

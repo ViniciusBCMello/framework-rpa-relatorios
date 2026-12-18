@@ -1,0 +1,24 @@
+{
+  "nome": "relatorio_nivel1",
+  "descricao": "Base de nível 1: seleciona todos os grupos e remove os que não fazem parte da análise.",
+  "url": "${PORTAL_URL}/painel",
+  "login": {
+    "usuario": "${PORTAL_USUARIO}", "senha": "${PORTAL_SENHA}",
+    "campo_usuario": "#usuario", "campo_senha": "#senha", "botao": "#entrar",
+    "sinal_logado": "#painel-carregado"
+  },
+  "timeout_s": 20,
+  "tentativas": 2,
+  "passos": [
+    {"acao": "clicar", "seletor": "#aba-nivel1"},
+    {"acao": "periodo", "inicio": "#n1-inicio", "fim": "#n1-fim", "periodo": "mes_ate_hoje"},
+    {"acao": "remover_selecao", "seletor": "#n1-grupos", "selecionar_todos": true,
+     "valores": ["FILA_N1_07", "FILA_N1_08", "FILA_N1_09", "FILA_N1_10"]},
+    {"acao": "baixar", "seletor": "#n1-baixar"}
+  ],
+  "download": {
+    "padrao": "relatorio_nivel1_*.csv", "timeout_s": 60,
+    "colunas": ["protocolo", "data", "grupo", "tempo_tratativa_min"]
+  },
+  "entrega": {"tipo": "pasta", "pasta": "${DESTINO_RELATORIOS}", "arquivo": "base_primeiro_nivel.csv"}
+}

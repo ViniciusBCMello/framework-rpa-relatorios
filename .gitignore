@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+logs/
+saida_demo/
+# documentos internos nunca entram no repositório
+CLAUDE.md
+PLANO.md

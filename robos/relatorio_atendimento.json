@@ -1,0 +1,22 @@
+{
+  "nome": "relatorio_atendimento",
+  "descricao": "Exportação analítica de atendimento, do dia 1 do mês até hoje, entregue em pasta compartilhada.",
+  "url": "${PORTAL_URL}/painel",
+  "login": {
+    "usuario": "${PORTAL_USUARIO}", "senha": "${PORTAL_SENHA}",
+    "campo_usuario": "#usuario", "campo_senha": "#senha", "botao": "#entrar",
+    "sinal_logado": "#painel-carregado"
+  },
+  "timeout_s": 20,
+  "tentativas": 2,
+  "passos": [
+    {"acao": "clicar", "seletor": "#aba-atendimento"},
+    {"acao": "periodo", "inicio": "#at-inicio", "fim": "#at-fim", "periodo": "mes_ate_hoje"},
+    {"acao": "baixar", "seletor": "#at-baixar"}
+  ],
+  "download": {
+    "padrao": "relatorio_atendimento_*.csv", "timeout_s": 60,
+    "colunas": ["protocolo", "data_abertura", "canal", "site", "status"]
+  },
+  "entrega": {"tipo": "pasta", "pasta": "${DESTINO_RELATORIOS}", "arquivo": "base_atendimento.csv"}
+}

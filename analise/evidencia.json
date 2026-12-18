@@ -1,0 +1,34 @@
+{
+  "fonte": "Logs de execução dos três robôs em produção, agregados por script; nenhuma linha de log foi copiada. Robôs anonimizados como A, B e C.",
+  "corte": "2026-12-15",
+  "definicoes": {
+    "inicio": "linha de início do navegador",
+    "sucesso": "marcador de conclusão com sucesso na mesma execução",
+    "falha": "marcador de falha de download na mesma execução",
+    "interrompido": "início sem marcador de sucesso nem de falha (exceção não tratada ou processo encerrado)",
+    "duracao": "do início ao marcador de sucesso, só execuções com sucesso"
+  },
+  "robos": {
+    "robo_a": {
+      "periodo": ["2026-05-13", "2026-12-15"], "inicios": 145, "sucesso": 134, "falha": 2, "interrompido": 9,
+      "duracao_mediana_min": 0.50, "duracao_p90_min": 0.55, "dias_com_sucesso": 130,
+      "interrompidos_seguidos_de_nova_execucao_em_1h": 5
+    },
+    "robo_b": {
+      "periodo": ["2025-10-17", "2026-12-15"], "inicios": 401, "sucesso": 271, "falha": 13, "interrompido": 117,
+      "duracao_mediana_min": 2.53, "duracao_p90_min": 4.35, "dias_com_sucesso": 266,
+      "interrompidos_seguidos_de_nova_execucao_em_1h": 87,
+      "interrompidos_apos_download_concluido": 38
+    },
+    "robo_c": {
+      "periodo": ["2025-10-09", "2026-12-15"], "inicios": 503, "sucesso": 275, "falha": 20, "interrompido": 208,
+      "duracao_mediana_min": 4.43, "duracao_p90_min": 7.53, "dias_com_sucesso": 264,
+      "interrompidos_seguidos_de_nova_execucao_em_1h": 166,
+      "interrompidos_apos_download_concluido": 40
+    }
+  },
+  "observacoes": [
+    "Todas as execuções começaram em dia útil; hora de início mediana entre 8h e 9h.",
+    "Todas as falhas registradas são de download não detectado dentro do tempo limite."
+  ]
+}

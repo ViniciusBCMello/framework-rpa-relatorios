@@ -1,0 +1,14 @@
+{
+  "_leia": "Estimativas declaradas pelo responsável em 17/12/2026. Valores null bloqueiam o cálculo.",
+  "_origem": {
+    "manual_min": "Cerca de 20 min por execução, de ponta a ponta (entrar no portal, filtrar, extrair, tratar, carregar). Cenários 15 / 20 / 25 min para mostrar a sensibilidade.",
+    "supervisao_min": "2 min por execução para conferir se o arquivo chegou e o painel atualizou. Mesmo valor usado nos outros casos.",
+    "construcao_horas": "Cerca de 40 h para construir os três robôs originais, somados. Valor único, repetido nos três cenários."
+  },
+  "robos": {
+    "robo_a": {"manual_min": {"conservador": 15, "medio": 20, "otimista": 25}, "supervisao_min": 2},
+    "robo_b": {"manual_min": {"conservador": 15, "medio": 20, "otimista": 25}, "supervisao_min": 2},
+    "robo_c": {"manual_min": {"conservador": 15, "medio": 20, "otimista": 25}, "supervisao_min": 2}
+  },
+  "construcao_horas": {"conservador": 40, "medio": 40, "otimista": 40}
+}

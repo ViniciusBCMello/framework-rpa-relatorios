@@ -1,0 +1,25 @@
+{
+  "nome": "painel_semanal",
+  "descricao": "Exporta o gráfico do painel para cada segunda-feira do intervalo e consolida num CSV único, sem duplicar datas.",
+  "url": "${PORTAL_URL}/painel",
+  "login": {
+    "usuario": "${PORTAL_USUARIO}", "senha": "${PORTAL_SENHA}",
+    "campo_usuario": "#usuario", "campo_senha": "#senha", "botao": "#entrar",
+    "sinal_logado": "#painel-carregado"
+  },
+  "timeout_s": 20,
+  "tentativas": 2,
+  "datas": {"tipo": "segundas", "inicio": "${PAINEL_DATA_INICIO}", "fim": "${PAINEL_DATA_FIM}"},
+  "passos": [
+    {"acao": "clicar", "seletor": "#aba-semanal"},
+    {"acao": "digitar", "seletor": "#sm-data", "texto": "{data}"},
+    {"acao": "clicar", "seletor": "#sm-aplicar"},
+    {"acao": "baixar", "seletor": "#sm-exportar"}
+  ],
+  "download": {
+    "padrao": "relatorio_semanal_*.csv", "timeout_s": 30,
+    "colunas": ["equipe", "headcount_previsto", "headcount_real"]
+  },
+  "entrega": {"tipo": "consolidar_por_data", "pasta": "${DESTINO_RELATORIOS}", "arquivo": "painel_headcount_semanal.csv",
+              "coluna_data": "data_referencia"}
+}
