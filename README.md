@@ -181,5 +181,5 @@ Uma automação de tela por reconhecimento de imagem (máquina virtual + cliente
 não dá para demonstrá-la com dados fictícios sem expor o ambiente.
 
 ## Responsável
-- Desenvolvedor: [nome]
-- Última revisão: [dd/mm/aaaa]
+- Desenvolvedor: Vinicius Mello
+- Última revisão: 17/12/2026
